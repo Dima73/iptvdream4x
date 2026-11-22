@@ -480,7 +480,7 @@ class IPtvDreamStreamPlayer(
 			cur_shift = 0
 			cur_title = ""
 			if self.old_shift:
-				cur_shift = self.old_shift - tdSec(syncTime())
+				cur_shift = syncTime() + secTd(self.old_shift - (ARCHIVE_TIME_FIX * 3))
 				if self.event:
 					cur_title = hasattr(self.event, "title") and self.event.title or ""
 			self.channels.history.updateShift(self.cid, cur_shift=cur_shift, cur_title=cur_title)
