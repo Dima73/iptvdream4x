@@ -1,4 +1,4 @@
 NAME = "all"
 TITLE = "All"
-VERSION = "4.129"
+VERSION = "4.130"
 EPGSERVER = "206.189.49.94"

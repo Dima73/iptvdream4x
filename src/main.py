@@ -1079,8 +1079,14 @@ class IPtvDreamStreamPlayer(
 				except:
 					pass
 				if isinstance(answer, str) and answer == "stop":
+					if availabilityScreenSaver:
+						self.waitScreenSaverTimer.stop()
+						self.waitScreenSaverTimer.start(200, True)
 					return
 				try:
+					if availabilityScreenSaver:
+						self.waitScreenSaverTimer.stop()
+						self.waitScreenSaverTimer.start(2000, True)
 					if isinstance(answer, eServiceReference):
 						self.session.pip = self.session.instantiateDialog(PictureInPicture)
 						self.session.pip.show()
@@ -1105,7 +1111,7 @@ class IPtvDreamStreamPlayer(
 	def showWaitPiPMessageTimer(self):
 		if Standby and Standby.inStandby is None and self.textPiPMessage:
 			try:
-				self.session.open(MessageBox, self.textPiPMessage, MessageBox.TYPE_INFO, timeout=5)
+				self.session.open(MessageBox, self.textPiPMessage, MessageBox.TYPE_INFO, timeout=3)
 				self.textPiPMessage = ""
 			except:
 				pass
@@ -2068,6 +2074,8 @@ class IPtvDreamChannels(Screen):
 				serviceref.setData(1, int(current.cid))
 			except:
 				serviceref.setData(1, 1)
+			if self.saved_state is not None:
+				self.recoverState(self.saved_state)
 			self.close(None)
 			self.player.playStreamPiP(serviceref)
 
@@ -2086,6 +2094,8 @@ class IPtvDreamChannels(Screen):
 				serviceref.setData(1, int(cid))
 			except:
 				serviceref.setData(1, 1)
+			if self.saved_state is not None:
+				self.recoverState(self.saved_state)
 			self.close(None)
 			self.player.playStreamPiP(serviceref)
 
@@ -2201,6 +2211,8 @@ class IPtvDreamChannels(Screen):
 				self.player.zap_service = HistoryEntry(self.mode, self.gid, 0, current.cid, self.list.getSelectedIndex())
 				self.player.zap_service.name = current.name
 				self.player.zapTimer.startLongTimer(minutes * 60)
+				if self.saved_state is not None:
+					self.recoverState(self.saved_state)
 				self.close(None, None, minutes)
 
 	def zapTimerStart(self, min=None):
@@ -2219,6 +2231,8 @@ class IPtvDreamChannels(Screen):
 				self.player.zap_service = HistoryEntry(self.mode, self.gid, 0, current.cid, self.list.getSelectedIndex())
 				self.player.zap_service.name = current.name
 				self.player.zapTimer.startLongTimer(minutes)
+				if self.saved_state is not None:
+					self.recoverState(self.saved_state)
 				self.close(None, None, minutes)
 
 	def zapTimerPrerare(self):
